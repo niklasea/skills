@@ -1,6 +1,6 @@
 ---
 name: Code Review
-description: Review a diff, branch, range, or working tree with independent language lanes, adversarial refutation, and confirmation-gated fixes. Use when asked to review code, check a change before commit or merge, or audit a repository.
+description: Review a diff, branch, range, or working tree with independent language lanes, adversarial refutation, and confirmation-gated fixes. Use when the work will result in a commit or pull request, including your own changes, and when asked to review code or audit a repository.
 ---
 
 # Code Review
