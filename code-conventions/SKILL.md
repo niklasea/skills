@@ -84,17 +84,19 @@ The PR description should either follow the in-repository template or the follow
 
 # Changes
 
-<List each change with a short description of the change and why it was made. Keep under 50 words per change>
+<Describe each change as a user-visible outcome, not an implementation detail. Say what changes for the person using the system, and add a short why only where a reviewer would otherwise question the decision. Keep under 50 words per change.>
 
-- <Change 1>
+- <Change 1: what changes for the user, and why if not obvious>
 - <Change 2>
 - <Change 3>
 
 # Pre-merge
 
-<Any prerequisite manual steps before merge. This section is optional, omit if there are none>
+<Actionable manual steps required before merge. This section is optional.>
 
 # Post-merge
 
-<Any prerequisite manual steps to take after merge. This section is optional, omit if there are none>
+<Actionable manual steps required after merge. This section is optional.>
 ```
+
+Prefer outcomes over wiring. For example, write "Default work now runs on the subscription, with the API as the fallback" rather than "Read CMD_API_KEY from the vault."
