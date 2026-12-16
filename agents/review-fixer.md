@@ -1,7 +1,7 @@
 ---
 description: Applies approved review findings only and reports per-ID status. Never runs shell commands, commits, or deploys.
 mode: subagent
-steps: 20
+steps: 100
 permissions:
   - action: edit
     resource: "*"
