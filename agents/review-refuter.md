@@ -1,7 +1,6 @@
 ---
 description: Read-only adversarial refuter. Tries to disprove one review finding and returns a verdict with evidence.
 mode: subagent
-model: "command-code/qwen4-max#high"
 steps: 20
 permissions:
   - action: edit

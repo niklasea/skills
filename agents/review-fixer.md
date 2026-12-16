@@ -1,7 +1,6 @@
 ---
 description: Applies approved review findings only and reports per-ID status. Never runs shell commands, commits, or deploys.
 mode: subagent
-model: "command-code/deepseek-v4.1-flash#high"
 steps: 20
 permissions:
   - action: edit
