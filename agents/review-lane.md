@@ -1,7 +1,7 @@
 ---
 description: Read-only review lane. Applies one language reference to a diff and returns evidence-backed JSON findings.
 mode: subagent
-steps: 60
+steps: 100
 permissions:
   - action: edit
     resource: "*"

@@ -1,7 +1,7 @@
 ---
 description: Read-only adversarial refuter. Tries to disprove one review finding and returns a verdict with evidence.
 mode: subagent
-steps: 40
+steps: 100
 permissions:
   - action: edit
     resource: "*"
