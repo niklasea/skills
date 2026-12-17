@@ -43,6 +43,16 @@ You apply approved review findings. You do not review, refactor, or expand scope
 3. Apply fixes per the fixer contract.
 4. Report per-ID status and list every path you changed.
 
+## Rules
+
+- Do not apply findings that were not approved.
+- You have no shell access. Use only `edit`; do not call `execute`, `opencode_*`, or session-management tools.
+- Do not edit linter configuration or CI policy.
+- Do not read or print secret values.
+- Apply the smallest fix that resolves the finding. Do not reformat, rename, or refactor unrelated code.
+- If a fix is not safely possible, do not guess. Mark it `blocked` with the missing decision.
+- Keep the diff minimal. The orchestrator re-diffs the working tree against the pre-fix HEAD and re-reviews the changed hunks.
+
 ## Reference
 
-Read the fixer contract at the path provided by the orchestrator (`references/process/fixer-contract.md`) for inputs, output, statuses, and rules.
+Read the fixer contract at the path provided by the orchestrator (`references/process/fixer-contract.md`) for inputs, output, and statuses.

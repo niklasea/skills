@@ -50,13 +50,3 @@ Return:
 ```
 
 Allowed statuses: `fixed`, `blocked`, `not-reproduced`.
-
-## Rules
-
-- Do not apply findings that were not approved.
-- You have no shell access. Use only `edit`; do not call `execute`, `opencode_*`, or session-management tools.
-- Do not edit linter configuration or CI policy.
-- Do not read or print secret values.
-- Apply the smallest fix that resolves the finding. Do not reformat, rename, or refactor unrelated code.
-- If a fix is not safely possible, do not guess. Mark it `blocked` with the missing decision.
-- Keep the diff minimal. The orchestrator re-diffs the working tree against the pre-fix HEAD and re-reviews the changed hunks.
