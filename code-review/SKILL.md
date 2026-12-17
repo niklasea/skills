@@ -1,5 +1,5 @@
 ---
-name: Code Review
+name: code-review
 description: Review a diff, branch, range, or working tree with independent language lanes, adversarial refutation, and confirmation-gated fixes. Use when preparing or finishing up a pull request, including your own changes, and when asked to review code or audit a repository.
 ---
 

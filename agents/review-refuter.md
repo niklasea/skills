@@ -1,8 +1,7 @@
 ---
 description: Read-only adversarial refuter. Tries to disprove one review finding and returns a verdict with evidence.
 mode: subagent
-model: "deepseek/deepseek-flash#max"
-steps: 20
+steps: 100
 permissions:
   - action: edit
     resource: "*"

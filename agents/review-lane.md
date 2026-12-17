@@ -1,8 +1,7 @@
 ---
 description: Read-only review lane. Applies one language reference to a diff and returns evidence-backed JSON findings.
 mode: subagent
-model: "deepseek/deepseek-flash#high"
-steps: 30
+steps: 100
 permissions:
   - action: edit
     resource: "*"
