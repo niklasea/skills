@@ -10,7 +10,7 @@ Generic orchestrator. Language rules live in `references/languages/`; process ru
 ## Non-negotiables
 
 1. Do not edit files before the user approves finding IDs.
-2. Do not pass the user's rationale, hypothesis, or PR description to lane agents. They review the code, not the intent.
+2. Do not pass the user's rationale, hypothesis, or PR description to lane agents. Lane agents review the code, not the intent. Refuters are not lanes and do receive `$OUT/review-brief.md`.
 3. Do not flag what the compiler, analyzers, linters, or CI already catch.
 4. No blocker without checkable evidence. A hunch is a nit or a question.
 5. Lane and refuter agents are read-only. Only `review-fixer` writes. None of them may call `execute`, `opencode_*`, or session-management tools; those permissions are not reliably enforceable, so the instruction is explicit.
@@ -41,6 +41,16 @@ python3 "<skill-dir>/scripts/review.py" context [range]
 Read `references/process/independent-assessment.md`. Do not read the user's rationale yet.
 
 Write `$OUT/assessment.md` from the code alone: what changed, why it might be needed, whether the approach is sound, what worries you, and the blast radius. Reconcile afterwards, but do not soften findings because the intent sounds reasonable.
+
+After reconciliation, write `$OUT/review-brief.md` capturing:
+
+- explicit requirements and goals;
+- explicit design decisions and accepted trade-offs or non-goals, including decisions made in conversation, each with its source;
+- behavior that pre-dates the diff or base;
+- repository conventions and deliberate policy opt-outs;
+- scope boundaries.
+
+Never provide `$OUT/review-brief.md` to lane agents or use it before `assessment.md` is written.
 
 ## 3. Choose lanes
 
@@ -74,7 +84,7 @@ Launch one `review-lane` subagent per selected lane, in parallel. Each prompt co
 - **Evidence or it is not a finding.** Every finding needs a location, a concrete trigger, and checkable evidence. If you cannot prove it, say so and mark it as a question.
 - **Report, don't edit.** Change no files and run no shell commands.
 
-Wait for every lane. Do not synthesize partial results unless a lane fails; record the failure and continue. Never pass your `assessment.md` or the user's message to a lane.
+Wait for every lane. Do not synthesize partial results unless a lane fails; record the failure and continue. Never pass `assessment.md`, `review-brief.md`, other findings, the user's message, or the user's rationale to a lane.
 
 ## 5. Refute
 
@@ -82,12 +92,12 @@ Read `references/process/refutation.md`.
 
 Refute up to **five blockers** and up to **five importants**, strongest evidence first. If more than five blockers exist, mark the remainder `needs_validation` and say so.
 
-Launch one `review-refuter` subagent per finding, in parallel. Give it the finding, the relevant file paths, the diff path, and the repository root. Do not give it the lane's reasoning beyond the finding itself.
+Launch one `review-refuter` subagent per finding, in parallel. Give it the finding, the relevant file paths, the diff paths (`$OUT/diff.patch` and `$OUT/untracked.patch`), the repository root, `$OUT/review-brief.md`, the base/head scope from `context.json`, and the changed-file list. Still do not give it the lane's reasoning beyond the finding itself, other findings, or `assessment.md`.
 
 The refuter returns `confirmed`, `downgraded`, `rejected`, or `needs_validation` with evidence.
 
 - `rejected`: drop the finding.
-- `downgraded`: keep it with the refuter's corrected `severity`, which must be lower than the lane's.
+- `downgraded`: keep it with the refuter's corrected `severity`, which must be lower than the lane's and one of `blocker`, `important`, or `nit` (never `minor`).
 - `confirmed`: keep the severity, corrected if needed.
 - `needs_validation`: move it to **Couldn't verify** with the missing fact.
 
@@ -96,6 +106,8 @@ If a refuter cannot produce a caller trace, failing test, plan delta, linter res
 ## 6. Synthesize
 
 Deduplicate by root cause, not by line. Keep the highest severity and the strongest evidence. Apply `references/process/severity.md`.
+
+**Synthesis backstop.** Before printing findings, reconcile every confirmed or downgraded finding against `$OUT/review-brief.md`, `$OUT/diff.patch`, and `$OUT/untracked.patch`. If it contradicts explicit design intent, targets pre-existing behavior without new exposure, or is a generic policy preference, reject or downgrade it, or send it back to a refuter with the missing context. Qualify intent-based rejection or downgrade: apply it only when no requirement, contract, correctness, or security violation remains; otherwise keep the finding and record why it is in scope. Do not mechanically accept refuter `confirmed` verdicts. Every surviving finding must state why it is an actual, in-scope finding. Preserve each finding's refuter `classification` in `findings.json`.
 
 Never trust lane-assigned IDs; they collide across lanes. After deduplication, assign global IDs `CR-001`, `CR-002`, ... in severity order: blockers first, then importants, then nits, then **Couldn't verify**. Preserve the original lane name on each finding.
 
@@ -143,7 +155,7 @@ REVIEW_OUT_DIR="$OUT/fix" python3 "<skill-dir>/scripts/review.py" context "<pre_
 
 The second run diffs the working tree against `pre_fix_head`, so the patch contains the fixes. If the worktree was already dirty before the fixes, say so; the fix diff includes that existing state.
 
-Then re-review the changed hunks with the same lane, or with `review-refuter` if the fix is small. Give it `$OUT/fix/diff.patch`, `$OUT/fix/untracked.patch`, `$OUT/fix/changed-files.txt`, `$OUT/fix/gate.log`, and the paths the fixer changed.
+Then re-review the changed hunks with the same lane, or with `review-refuter` if the fix is small. Give it the repository root, the relevant file paths, `$OUT/fix/diff.patch`, `$OUT/fix/untracked.patch`, the fix changed-file list (`$OUT/fix/changed-files.txt`), `$OUT/fix/gate.log`, `$OUT/review-brief.md`, the base/head scope from `$OUT/fix/context.json`, and the paths the fixer changed.
 
 If the post-fix gate fails, report it in the fix summary. Do not weaken the gate or loop on it.
 

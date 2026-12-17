@@ -10,6 +10,7 @@ A finding without checkable evidence is not a finding.
   "lane": "terraform-security",
   "severity": "blocker",
   "confidence": "high",
+  "classification": "defect",
   "location": "terraform/proxmox.tf:42",
   "summary": "One sentence describing the defect, not the fix.",
   "trigger": "The concrete input, caller, state, or sequence that reaches the defect.",
@@ -24,6 +25,7 @@ Allowed values:
 
 - `severity`: `blocker`, `important`, `nit`
 - `confidence`: `high`, `medium`, `low`
+- `classification`: `defect`, `wrong`, `pre_existing`, `intentional`, `out_of_scope`, `not_a_contract`, `insufficient_evidence`
 - `status`: `open`, `confirmed`, `downgraded`, `rejected`, `needs_validation`, `wontfix`
 
 ## Rules
