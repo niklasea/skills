@@ -1,6 +1,37 @@
-# Refutation reference
+# Refuter contract
 
-This reference defines the verdicts and classifications and the language-specific refutation notes for the `review-refuter` process. Both the review orchestrator and the refuter use it.
+Shared contract between the review orchestrator and `review-refuter` agents.
+
+## Inputs
+
+The orchestrator gives each refuter:
+
+- one finding
+- the repository root
+- the relevant file paths
+- the diff paths, changed-file list, gate log if present, and base/head scope from the context file supplied by the orchestrator (for post-fix re-review these live under `$OUT/fix`, with the context file at `$OUT/fix/context.json`)
+- the review-brief path supplied by the orchestrator
+- the refuter contract path (`references/process/refuter-contract.md`)
+- the severity reference path (`references/process/severity.md`)
+
+The orchestrator must not pass the lane's reasoning beyond the finding itself, other findings, or `assessment.md`.
+
+## Output
+
+Return only this JSON object, with no prose and no code fences:
+
+```json
+{
+  "id": "CR-001",
+  "verdict": "confirmed",
+  "severity": "blocker",
+  "classification": "defect",
+  "reason": "Why the evidence supports or defeats the finding.",
+  "evidence": "The caller trace, test, plan delta, guard, or missing fact.",
+  "corrected_summary": "Optional corrected wording.",
+  "next_check": "What a human should check if unresolved."
+}
+```
 
 ## Verdicts and classification
 
@@ -24,3 +55,14 @@ For every `rejected` verdict, give the reason and cite the brief or diff evidenc
 - **C#:** prefer a failing test or a caller trace. If the toolchain is unavailable, inspect the tests and mark `needs_validation` rather than asserting runtime behavior.
 - **Rust:** soundness claims need a concrete path to undefined behavior, not just the presence of `unsafe`. If Miri is unavailable, say so. Clippy and compiler findings are not review findings.
 - **GitHub Actions:** trace from the event trigger to the secret or shell sink. A `pull_request_target` is not automatically vulnerable; check whether untrusted code is checked out or executed.
+
+## Rules
+
+- Change no files. Run no shell commands.
+- Never call the `execute` tool, `opencode_*` tools, or any session-management tool. Use only `read`, `glob`, `grep`, `webfetch`, and `websearch`.
+- Use `webfetch` and `websearch` only to verify external documentation or contracts; cite the URL. Do not send repository contents, diffs, credentials, or secrets to external services.
+- Do not agree just because the finding sounds plausible.
+- Do not read other findings, `assessment.md`, or the lane's full report. Do read the review brief.
+- Do not keep a blocker alive without a caller trace, test, plan delta, linter result, or concrete trigger.
+- Do not invent provider, framework, or runtime behavior.
+- For soundness or security claims, require a concrete path to impact, not just the presence of a risky construct.
