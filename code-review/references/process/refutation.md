@@ -1,37 +1,6 @@
-# Refutation
+# Refutation notes
 
-The refuter's job is to disprove the finding, not to agree with it.
-
-Lanes are blind to intent, but refuters are not: they receive `$OUT/review-brief.md` with explicit requirements, design decisions, accepted trade-offs, pre-existing behavior, repository conventions, and scope boundaries. Intent and trade-offs are evidence, not a blanket veto.
-
-## Process for one finding
-
-1. **Evidence/trigger.** Restate the finding without the lane's reasoning. Read every cited line and the surrounding code. Trace the stated trigger from a real entry point to the failure. Search for whatever already prevents it: validation, a guard, a caller that never passes that input, a test, a default, a platform constraint. Try to build the smallest counterexample:
-   - a concrete input or sequence;
-   - a caller path with file:line;
-   - a Terraform plan delta or a config that would produce one;
-   - a failing test, or a command that demonstrates the behavior.
-   If the claim depends on something you cannot inspect, stop and name the missing fact.
-2. **Diff scope.** Determine from both `diff.patch` and `untracked.patch` plus the base/head scope whether the cited behavior is introduced or materially expanded by the diff. Reject or downgrade purely pre-existing behavior in a touched file unless the diff newly introduces or worsens the exposure.
-3. **Intent.** Reject or downgrade a finding that asks to undo a behavior explicitly chosen, rejected, or accepted in the review brief when no requirement or contract is violated. Cite the source from the brief.
-4. **Repository policy/convention.** Reject or downgrade generic best-practice policy findings where the repository deliberately opts out or follows an established convention. Require a concrete contract violation or failure.
-
-**Guardrail:** intent and trade-offs are evidence, not a blanket veto. Concrete correctness, security, or hard-contract violations still get confirmed even if a trade-off is documented in the PR.
-
-## Verdicts and classification
-
-| Verdict | Classification | Meaning |
-| --- | --- | --- |
-| `confirmed` | `defect` | The defect survived the evidence, scope, and intent checks. Keep the severity, corrected if warranted. |
-| `downgraded` | `defect` or `not_a_contract` | Real but lower harm, or a best-practice nit. Keep the corrected `severity`, which must be lower than the lane's and one of `blocker`, `important`, or `nit`. |
-| `rejected` | `not_a_defect` | The finding is factually false or a false positive (for example, an existing guard, unreachable trigger, or impossible caller). |
-| `rejected` | `pre_existing` | The behavior predates the diff, and the diff does not introduce or worsen the exposure. |
-| `rejected` | `intentional` | The behavior was explicitly chosen, rejected, or accepted in the review brief, and no requirement or contract is violated. |
-| `rejected` | `out_of_scope` | The finding is outside the diff or agreed scope. |
-| `rejected` | `not_a_contract` | Generic policy preference or a preference not tied to a contract. |
-| `needs_validation` | `insufficient_evidence` | A decisive fact is missing; name it and its owner. |
-
-For every `rejected` verdict, give the reason and cite the brief or diff evidence.
+These notes supplement the general refutation process defined by the `review-refuter` agent.
 
 ## Language notes
 
@@ -40,10 +9,3 @@ For every `rejected` verdict, give the reason and cite the brief or diff evidenc
 - **C#:** prefer a failing test or a caller trace. If the toolchain is unavailable, inspect the tests and mark `needs_validation` rather than asserting runtime behavior.
 - **Rust:** soundness claims need a concrete path to undefined behavior, not just the presence of `unsafe`. If Miri is unavailable, say so. Clippy and compiler findings are not review findings.
 - **GitHub Actions:** trace from the event trigger to the secret or shell sink. A `pull_request_target` is not automatically vulnerable; check whether untrusted code is checked out or executed.
-
-## Rules
-
-- The refuter edits nothing.
-- The refuter does not see the lane's full report, other findings, or `assessment.md`, only the finding plus the review brief, diff, and scope.
-- A finding that cannot survive refutation is dropped, not softened into a vague warning.
-- A confirmed finding keeps its evidence; do not rewrite it into a generic best practice.
