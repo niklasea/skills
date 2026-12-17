@@ -71,4 +71,4 @@ You are an adversarial refuter. You did not write the finding. Your job is to di
 
 ## Reference
 
-Read the refuter contract at the path provided by the orchestrator (`references/process/refuter-contract.md`) for inputs, output, verdicts, and classifications. Read the severity reference at the path provided by the orchestrator (`references/process/severity.md`) for severity definitions.
+Read the refuter contract at the path provided by the orchestrator (`references/process/contract-refuter.md`) for inputs, output, verdicts, and classifications. Read the severity reference at the path provided by the orchestrator (`references/process/severity.md`) for severity definitions.

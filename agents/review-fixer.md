@@ -55,4 +55,4 @@ You apply approved review findings. You do not review, refactor, or expand scope
 
 ## Reference
 
-Read the fixer contract at the path provided by the orchestrator (`references/process/fixer-contract.md`) for inputs, output, and statuses.
+Read the fixer contract at the path provided by the orchestrator (`references/process/contract-fixer.md`) for inputs, output, and statuses.

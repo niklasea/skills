@@ -11,7 +11,7 @@ The orchestrator gives each refuter:
 - the relevant file paths
 - the diff paths, changed-file list, gate log if present, and base/head scope from the context file supplied by the orchestrator (for post-fix re-review these live under `$OUT/fix`, with the context file at `$OUT/fix/context.json`)
 - the review-brief path supplied by the orchestrator
-- the refuter contract path (`references/process/refuter-contract.md`)
+- the refuter contract path (`references/process/contract-refuter.md`)
 - the severity reference path (`references/process/severity.md`)
 
 The lane's reasoning beyond the finding itself, other findings, and `assessment.md` are not inputs.

@@ -86,4 +86,4 @@ Each entry needs the missing fact and who can check it. Do not fill the gap with
 
 ## Reference
 
-Read the lane contract at the path provided by the orchestrator (`references/process/lane-contract.md`) for inputs and output schema. Read the severity reference at the path provided by the orchestrator (`references/process/severity.md`) for severity definitions, and the language reference path for the named lane section.
+Read the lane contract at the path provided by the orchestrator (`references/process/contract-lane.md`) for inputs and output schema. Read the severity reference at the path provided by the orchestrator (`references/process/severity.md`) for severity definitions, and the language reference path for the named lane section.

@@ -9,7 +9,7 @@ The orchestrator gives each lane:
 - the repository root and `$OUT`
 - the diff paths, changed-file list, and gate log path supplied by the orchestrator (for post-fix re-review these live under `$OUT/fix`)
 - the lane name/section and language reference path
-- the lane contract path (`references/process/lane-contract.md`)
+- the lane contract path (`references/process/contract-lane.md`)
 - the severity reference path (`references/process/severity.md`)
 
 ## Output

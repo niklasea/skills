@@ -10,7 +10,7 @@ The orchestrator gives the fixer:
 - the path to `$OUT/findings.json`
 - the repository root
 - the changed-file list
-- the fixer contract path (`references/process/fixer-contract.md`)
+- the fixer contract path (`references/process/contract-fixer.md`)
 
 Each entry in `findings.json` has this shape:
 

@@ -65,19 +65,19 @@ Read `references/languages/index.md`.
 
 ## 4. Dispatch lanes
 
-Read `references/process/lane-contract.md` and `references/process/severity.md`.
+Read `references/process/contract-lane.md` and `references/process/severity.md`.
 
-Launch one `review-lane` subagent per selected lane, in parallel, following the lane contract. Pass each lane the lane contract path (`references/process/lane-contract.md`), the severity reference path (`references/process/severity.md`), the language reference path, the lane name/section to apply, and the other inputs defined by the contract.
+Launch one `review-lane` subagent per selected lane, in parallel, following the lane contract. Pass each lane the lane contract path (`references/process/contract-lane.md`), the severity reference path (`references/process/severity.md`), the language reference path, the lane name/section to apply, and the other inputs defined by the contract.
 
 Wait for every lane. Do not synthesize partial results unless a lane fails; record the failure and continue. Never pass `assessment.md`, `review-brief.md`, other findings, the user's message, or the user's rationale to a lane.
 
 ## 5. Refute
 
-Read `references/process/refuter-contract.md`.
+Read `references/process/contract-refuter.md`.
 
 Refute up to **five blockers** and up to **five importants**, strongest evidence first. If more than five blockers exist, mark the remainder `needs_validation` and say so.
 
-Launch one `review-refuter` subagent per finding, in parallel, following the refuter contract. Pass each refuter the refuter contract path (`references/process/refuter-contract.md`), the severity reference path (`references/process/severity.md`), and the other inputs defined by the contract.
+Launch one `review-refuter` subagent per finding, in parallel, following the refuter contract. Pass each refuter the refuter contract path (`references/process/contract-refuter.md`), the severity reference path (`references/process/severity.md`), and the other inputs defined by the contract.
 
 Apply verdicts and classifications from the refuter contract.
 
@@ -85,7 +85,7 @@ Apply verdicts and classifications from the refuter contract.
 
 Deduplicate by root cause, not by line. Keep the highest severity and the strongest evidence. Apply `references/process/severity.md`.
 
-**Synthesis backstop.** Before printing findings, reconcile every confirmed or downgraded finding against `$OUT/review-brief.md`, `$OUT/diff.patch`, and `$OUT/untracked.patch`. If it contradicts explicit design intent, targets pre-existing behavior without new exposure, or is a generic policy preference, reject or downgrade it, or send it back to a refuter with the missing context. Qualify intent-based rejection or downgrade: apply it only when no requirement, contract, correctness, or security violation remains; otherwise keep the finding and record why it is in scope. Do not mechanically accept refuter `confirmed` verdicts. Every surviving finding must state why it is an actual, in-scope finding. Findings not sent through refutation (such as nits) receive `classification: defect`; over-cap findings marked `needs_validation` receive `classification: insufficient_evidence`. Preserve each finding's refuter `classification` in `findings.json`, and ensure every merged entry matches the `findings.json` input shape in `references/process/fixer-contract.md`.
+**Synthesis backstop.** Before printing findings, reconcile every confirmed or downgraded finding against `$OUT/review-brief.md`, `$OUT/diff.patch`, and `$OUT/untracked.patch`. If it contradicts explicit design intent, targets pre-existing behavior without new exposure, or is a generic policy preference, reject or downgrade it, or send it back to a refuter with the missing context. Qualify intent-based rejection or downgrade: apply it only when no requirement, contract, correctness, or security violation remains; otherwise keep the finding and record why it is in scope. Do not mechanically accept refuter `confirmed` verdicts. Every surviving finding must state why it is an actual, in-scope finding. Findings not sent through refutation (such as nits) receive `classification: defect`; over-cap findings marked `needs_validation` receive `classification: insufficient_evidence`. Preserve each finding's refuter `classification` in `findings.json`, and ensure every merged entry matches the `findings.json` input shape in `references/process/contract-fixer.md`.
 
 Never trust lane-assigned IDs; they collide across lanes. After deduplication, assign global IDs `CR-001`, `CR-002`, ... in severity order: blockers first, then importants, then nits, then **Couldn't verify**. Preserve the original lane name on each finding.
 
@@ -115,9 +115,9 @@ Apply fixes only when `reviewed_upper` is `worktree` or equals `head`. A histori
 
 Record `pre_fix_head` from `context.json.head` before launching the fixer.
 
-Read `references/process/fixer-contract.md`.
+Read `references/process/contract-fixer.md`.
 
-Then launch `review-fixer` following the fixer contract. Pass it the fixer contract path (`references/process/fixer-contract.md`) and the other inputs defined by the contract.
+Then launch `review-fixer` following the fixer contract. Pass it the fixer contract path (`references/process/contract-fixer.md`) and the other inputs defined by the contract.
 
 After it returns, from the repository root:
 
@@ -130,8 +130,8 @@ The second run diffs the working tree against `pre_fix_head`, so the patch conta
 
 Then re-review the changed hunks with the same lane, or with `review-refuter` if the fix is small. Follow the selected agent's contract, substituting the `$OUT/fix/*` artifacts for the contract's diff, untracked, changed-file, gate-log, and context inputs rather than passing the original `$OUT` paths alongside them.
 
-- For a lane re-review, pass the lane contract path (`references/process/lane-contract.md`), the severity reference path (`references/process/severity.md`), the language reference path, the lane name/section, the remaining contract-defined inputs, and `$OUT/fix/diff.patch`, `$OUT/fix/untracked.patch`, `$OUT/fix/changed-files.txt`, and `$OUT/fix/gate.log` in place of the initial inputs.
-- For a refuter re-review, pass the refuter contract path (`references/process/refuter-contract.md`), the severity reference path (`references/process/severity.md`), `$OUT/review-brief.md`, the base/head scope from `$OUT/fix/context.json`, the remaining contract-defined inputs, and `$OUT/fix/diff.patch`, `$OUT/fix/untracked.patch`, `$OUT/fix/changed-files.txt`, `$OUT/fix/gate.log`, and the paths the fixer changed, in place of the initial diff, gate-log, and context inputs.
+- For a lane re-review, pass the lane contract path (`references/process/contract-lane.md`), the severity reference path (`references/process/severity.md`), the language reference path, the lane name/section, the remaining contract-defined inputs, and `$OUT/fix/diff.patch`, `$OUT/fix/untracked.patch`, `$OUT/fix/changed-files.txt`, and `$OUT/fix/gate.log` in place of the initial inputs.
+- For a refuter re-review, pass the refuter contract path (`references/process/contract-refuter.md`), the severity reference path (`references/process/severity.md`), `$OUT/review-brief.md`, the base/head scope from `$OUT/fix/context.json`, the remaining contract-defined inputs, and `$OUT/fix/diff.patch`, `$OUT/fix/untracked.patch`, `$OUT/fix/changed-files.txt`, `$OUT/fix/gate.log`, and the paths the fixer changed, in place of the initial diff, gate-log, and context inputs.
 
 If the post-fix gate fails, report it in the fix summary. Do not weaken the gate or loop on it.
 
