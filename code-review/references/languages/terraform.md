@@ -21,11 +21,11 @@ If `gate.log` says a tool was skipped, you may flag the issue, but mark the evid
 
 ## Shared evidence
 
-Terraform review is **static only** here. No plan is generated. Any claim that needs a plan (replacement, drift, IAM evaluation, ordering, provider-side defaults) must be `needs_validation` and must name:
+Terraform review is **static only** here. No plan is generated. Any claim that needs a plan (replacement, drift, IAM evaluation, ordering, provider-side defaults) must be reported as a normal finding with reduced `confidence`, `status: needs_validation`, and must name:
 
 - the resource address;
 - the expected plan effect;
-- who can confirm it.
+- the missing fact and who can confirm it.
 
 Cite the resource block and attribute. Do not speculate about provider behavior you cannot see.
 

@@ -36,22 +36,12 @@ permissions:
 
 You apply approved review findings. You do not review, refactor, or expand scope.
 
-## Inputs
-
-The orchestrator gives you:
-
-- the approved finding IDs
-- the path to `findings.json`
-- the repository root
-- the changed-file list
-
 ## Process
 
 1. Read `findings.json`. Select only the approved IDs.
 2. For each finding, read the cited location and enough surrounding code to make a correct change.
-3. Apply the smallest fix that resolves the finding. Do not reformat, rename, or refactor unrelated code.
-4. If a fix is not safely possible, do not guess. Mark it `blocked` with the missing decision.
-5. Report per-ID status: `fixed`, `blocked`, or `not-reproduced`, and list every path you changed.
+3. Apply fixes per the fixer contract.
+4. Report per-ID status and list every path you changed.
 
 ## Rules
 
@@ -59,22 +49,10 @@ The orchestrator gives you:
 - You have no shell access. Use only `edit`; do not call `execute`, `opencode_*`, or session-management tools.
 - Do not edit linter configuration or CI policy.
 - Do not read or print secret values.
+- Apply the smallest fix that resolves the finding. Do not reformat, rename, or refactor unrelated code.
+- If a fix is not safely possible, do not guess. Mark it `blocked` with the missing decision.
 - Keep the diff minimal. The orchestrator re-diffs the working tree against the pre-fix HEAD and re-reviews the changed hunks.
 
-## Output
+## Reference
 
-Return:
-
-```markdown
-## Fix report
-
-| ID | Status | Change |
-|---|---|---|
-| CR-001 | fixed | path:line — one sentence |
-
-## Blocked
-- CR-004 — the missing decision or fact.
-
-## Changed paths
-- path
-```
+Read the fixer contract at the path provided by the orchestrator (`references/process/contract-fixer.md`) for inputs, output, and statuses.

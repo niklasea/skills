@@ -34,6 +34,16 @@ Now read the user's message, PR description, or linked issue. Treat each claim a
 - Update the assessment only if new evidence genuinely changes it.
 - If the narrative reveals a requirement you could not infer, say so; do not invent one.
 
+After reconciliation and after `$OUT/assessment.md` is written, write `$OUT/review-brief.md` capturing:
+
+- explicit requirements and goals;
+- explicit design decisions and accepted trade-offs or non-goals, including decisions made in conversation, each with its source;
+- behavior that pre-dates the diff or base;
+- repository conventions and deliberate policy opt-outs;
+- scope boundaries.
+
+Keep the brief from lane agents: never provide `$OUT/review-brief.md` to a lane or use it before `assessment.md` is written. Refuters receive it.
+
 ## Stop conditions
 
 Do not dispatch lanes if:
