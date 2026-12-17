@@ -23,7 +23,7 @@ Lanes are blind to intent, but refuters are not: they receive `$OUT/review-brief
 | Verdict | Meaning |
 | --- | --- |
 | `confirmed` | The defect survived the evidence, scope, and intent checks. Keep the severity, corrected if the evidence warrants it. |
-| `downgraded` | Real, but the harm is lower than claimed, or it is a best-practice nit. Keep it with the corrected `severity`, which must be lower than the lane's and one of `blocker`, `important`, or `nit` (never `minor`), and the reason. |
+| `downgraded` | Real, but the harm is lower than claimed, or it is a best-practice nit. Keep it with the corrected `severity`, which must be lower than the lane's and one of `blocker`, `important`, or `nit`, and the reason. |
 | `rejected` | The finding is wrong, pre-existing and out of scope, intentional/accepted, or a generic-policy finding. Give the reason, citing the brief or diff evidence. |
 | `needs_validation` | The claim may be real, but a decisive fact is missing. Name the fact and who can check it. |
 

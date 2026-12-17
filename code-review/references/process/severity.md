@@ -17,7 +17,7 @@ Pre-existing unchanged behavior, out-of-scope behavior, and intentional policy p
 - Generic policy preferences or intentional simplification are a `nit` or rejected.
 - A concrete contract, security, or correctness violation remains a finding even when documentation or a review brief records an intent or trade-off.
 - Pre-existing unchanged behavior or out-of-scope violations are rejected or downgraded unless the diff newly introduces or worsens the exposure.
-- A downgraded severity must be one of `blocker`, `important`, or `nit` (never `minor`).
+- A downgraded severity must be one of `blocker`, `important`, or `nit`.
 
 ## Confidence
 

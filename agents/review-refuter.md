@@ -59,7 +59,7 @@ Unlike lane agents, you are not blind to intent: the review brief is evidence of
 ## Verdicts
 
 - `confirmed` — the defect survived the evidence, scope, and intent checks. Keep the severity, corrected if warranted.
-- `downgraded` — real, but the harm is lower than claimed or it is a best-practice nit. Say why. Corrected `severity` must be one of `blocker`, `important`, or `nit` (never `minor`).
+- `downgraded` — real, but the harm is lower than claimed or it is a best-practice nit. Say why. Corrected `severity` must be one of `blocker`, `important`, or `nit`.
 - `rejected` — wrong, pre-existing and out of scope, intentional/accepted, or a generic-policy finding. Give the reason and cite the brief or diff evidence.
 - `needs_validation` — may be real, but a decisive fact is missing. Name the fact and who can check it.
 

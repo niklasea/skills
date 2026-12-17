@@ -97,7 +97,7 @@ Launch one `review-refuter` subagent per finding, in parallel. Give it the findi
 The refuter returns `confirmed`, `downgraded`, `rejected`, or `needs_validation` with evidence.
 
 - `rejected`: drop the finding.
-- `downgraded`: keep it with the refuter's corrected `severity`, which must be lower than the lane's and one of `blocker`, `important`, or `nit` (never `minor`).
+- `downgraded`: keep it with the refuter's corrected `severity`, which must be lower than the lane's and one of `blocker`, `important`, or `nit`.
 - `confirmed`: keep the severity, corrected if needed.
 - `needs_validation`: move it to **Couldn't verify** with the missing fact.
 
