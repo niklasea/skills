@@ -33,13 +33,6 @@ Return only this JSON object, with no prose and no code fences:
       "verification": "How to reproduce or confirm.",
       "status": "open"
     }
-  ],
-  "couldnt_verify": [
-    {
-      "location": "path:line or area",
-      "missing": "The fact you could not check.",
-      "owner": "Who can check it."
-    }
   ]
 }
 ```
@@ -48,4 +41,4 @@ Allowed values:
 
 - `severity`: `blocker`, `important`, `nit`
 - `confidence`: `high`, `medium`, `low`
-- `status`: `open`
+- `status`: `open`, `needs_validation`

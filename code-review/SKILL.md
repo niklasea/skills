@@ -15,7 +15,7 @@ Generic orchestrator. Language rules live in `references/languages/`; process ru
 4. No blocker without checkable evidence. A hunch is a nit or a question.
 5. Lane and refuter agents are read-only. Only `review-fixer` writes. None of them may call `execute`, `opencode_*`, or session-management tools; those permissions are not reliably enforceable, so the instruction is explicit.
 6. Lanes and refuters may use `webfetch` and `websearch` to verify external documentation or contracts. They must not send repository contents, diffs, credentials, or secrets to external services.
-7. If a claim depends on a plan or runtime state you cannot see, put it under **Couldn't verify**.
+7. If a claim depends on a plan or runtime state you cannot see, report it as a normal finding with `status: needs_validation`, reduced `confidence`, and the missing fact named; never a separate category.
 
 ## 1. Scope
 
@@ -32,7 +32,7 @@ python3 "<skill-dir>/scripts/review.py" context [range]
 - If the script exits non-zero, stop and report its error. Do not treat a failed run as an empty diff.
 - If `diff.patch` and `untracked.patch` are both empty, stop and say there is nothing to review.
 - Ignore `.opencode/**` and review artifacts when selecting lanes, unless the user explicitly asks to review the pack itself.
-- Create `$OUT/findings.json` immediately with `{"lanes": [], "findings": [], "couldnt_verify": []}`. Update it after each phase so an interrupted run still leaves a report.
+- Create `$OUT/findings.json` immediately with `{"lanes": [], "findings": []}`. Update it after each phase so an interrupted run still leaves a report.
 - Run `python3 "<skill-dir>/scripts/review.py" gate "<range>"` once before dispatching lanes, passing `context.json.range`. Read `gate.log`; a failing gate is not itself a review finding, but it tells lanes what CI already covers and which scanners were skipped.
 - Include the `gate.log` path in every lane prompt.
 
@@ -79,7 +79,7 @@ Refute up to **five blockers** and up to **five importants**, strongest evidence
 
 Launch one `review-refuter` subagent per finding, in parallel, following the refuter contract. Pass each refuter the refuter contract path (`references/process/contract-refuter.md`), the severity reference path (`references/process/severity.md`), and the other inputs defined by the contract.
 
-Apply verdicts and classifications from the refuter contract.
+Apply verdicts and classifications from the refuter contract. A `needs_validation` verdict remains a normal finding with `status: needs_validation` and the missing fact; do not move it to a separate section.
 
 ## 6. Synthesize
 
@@ -87,7 +87,7 @@ Deduplicate by root cause, not by line. Keep the highest severity and the strong
 
 **Synthesis backstop.** Before printing findings, reconcile every confirmed or downgraded finding against `$OUT/review-brief.md`, `$OUT/diff.patch`, and `$OUT/untracked.patch`. If it contradicts explicit design intent, targets pre-existing behavior without new exposure, or is a generic policy preference, reject or downgrade it, or send it back to a refuter with the missing context. Qualify intent-based rejection or downgrade: apply it only when no requirement, contract, correctness, or security violation remains; otherwise keep the finding and record why it is in scope. Do not mechanically accept refuter `confirmed` verdicts. Every surviving finding must state why it is an actual, in-scope finding. Findings not sent through refutation (such as nits) receive `classification: defect`; over-cap findings marked `needs_validation` receive `classification: insufficient_evidence`. Preserve each finding's refuter `classification` in `findings.json`, and ensure every merged entry matches the `findings.json` input shape in `references/process/contract-fixer.md`.
 
-Never trust lane-assigned IDs; they collide across lanes. After deduplication, assign global IDs `CR-001`, `CR-002`, ... in severity order: blockers first, then importants, then nits, then **Couldn't verify**. Preserve the original lane name on each finding.
+Never trust lane-assigned IDs; they collide across lanes. After deduplication, assign global IDs `CR-001`, `CR-002`, ... in severity order: blockers first, then importants, then nits. Preserve the original lane name. Set each merged finding's status from the refuter verdict (`confirmed`, `downgraded`, or `needs_validation`); over-cap findings marked `needs_validation` take `status: needs_validation`, and other unrefuted findings keep `open`. Carry `confidence` and `status` on each finding, and keep `needs_validation` findings in their severity section with the missing fact. Highlight every high-confidence security finding regardless of severity or status—for example, prefix its entry with **Security:** or add a visible security callout—so it is never buried.
 
 Write `$OUT/findings.json` with the merged findings and print:
 
@@ -100,10 +100,9 @@ Write `$OUT/findings.json` with the merged findings and print:
 
 ### Nits
 ...
-
-### Couldn't verify
-- CR-004 [lane] — the missing fact and who can check it.
 ```
+
+Each entry carries its `confidence` and `status`; a `needs_validation` finding stays in its severity section with the missing fact.
 
 State which lanes ran, which were skipped, and whether the refuter changed any outcomes.
 

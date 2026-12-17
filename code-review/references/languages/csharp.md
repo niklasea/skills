@@ -19,7 +19,7 @@ The build, analyzers, nullable warnings, formatting, and test runner are determi
 - missing `using` directives or obvious syntax issues;
 - test failures that CI already reports.
 
-If the toolchain is unavailable, say so and mark runtime claims as `needs_validation`.
+If the toolchain is unavailable, report runtime claims as normal findings with reduced `confidence`, `status: needs_validation`, and the missing fact named.
 
 ## Shared evidence
 

@@ -18,7 +18,7 @@
 - style lints that `clippy` enforces;
 - test failures CI already reports.
 
-If the toolchain is unavailable, say so and mark runtime claims as `needs_validation`.
+If the toolchain is unavailable, report runtime claims as normal findings with reduced `confidence`, `status: needs_validation`, and the missing fact named.
 
 ## Shared evidence
 
@@ -60,7 +60,7 @@ Soundness claims need a concrete path to undefined behavior, not just the presen
 - **Iterators.** Lazy chains that recompute; `collect` into an intermediate; bounds checks that can be hoisted.
 - **Locking.** Contention, lock held across await, `Mutex` vs `RwLock`, sharding.
 - **Async overhead.** Spawning per item; unbounded concurrency; blocking in async.
-- **Evidence.** A benchmark or a profile; otherwise mark `needs_validation`.
+- **Evidence.** A benchmark or a profile; otherwise report a normal finding with reduced `confidence`, `status: needs_validation`, and the missing fact.
 
 ## False-positive traps
 

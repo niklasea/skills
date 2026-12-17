@@ -15,7 +15,7 @@ Whatever the repository's build, linter, formatter, and test pipeline already en
 
 ## Shared evidence
 
-A finding needs `path:line`, a concrete trigger, and checkable evidence. Prefer a caller trace or a failing test. If neither is possible, use **Couldn't verify**.
+A finding needs `path:line`, a concrete trigger, and checkable evidence. Prefer a caller trace or a failing test. If neither is possible, report it as a normal finding with reduced `confidence`, `status: needs_validation`, and the missing fact named.
 
 ## Correctness
 

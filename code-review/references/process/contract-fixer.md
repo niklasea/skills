@@ -31,6 +31,8 @@ Each entry in `findings.json` has this shape:
 
 The fixer uses only entries whose `id` is in the approved finding IDs.
 
+Allowed finding `status` values: `open`, `confirmed`, `downgraded`, `needs_validation`.
+
 ## Output
 
 Return:

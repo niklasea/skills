@@ -27,9 +27,10 @@ Pre-existing unchanged behavior, out-of-scope behavior, and intentional policy p
 
 ## Report shape
 
-- **Blocking:** confirmed blockers only.
-- **Important:** confirmed importants, including any finding whose corrected severity is important, such as a downgraded blocker.
+- **Blocking:** blocker findings; low-confidence findings cannot be blockers.
+- **Important:** important findings, including any finding whose corrected severity is important, such as a downgraded blocker.
 - **Nits:** optional items, capped to the highest-value few.
-- **Couldn't verify:** missing facts, one line each.
 
-Every item needs an ID, lane, location, evidence, and suggested fix or next check.
+Every item needs an ID, lane, location, evidence, `confidence`, `status`, and a suggested fix or verification. Findings with `status: needs_validation` stay in their severity section with the missing fact named.
+
+High-confidence security findings are highlighted regardless of severity or status—for example, with a **Security:** prefix or a visible security callout—so they are never buried.
