@@ -32,7 +32,7 @@ Lanes are blind to intent, but refuters are not: they receive `$OUT/review-brief
 The output includes a `classification` field, one of:
 
 - `defect`
-- `wrong`
+- `not_a_defect`
 - `pre_existing`
 - `intentional`
 - `out_of_scope`
@@ -42,7 +42,7 @@ The output includes a `classification` field, one of:
 Verdict-to-classification mapping:
 
 - `confirmed` or `downgraded` with a real defect: `defect`
-- `rejected` because factually wrong or a false positive (for example, an existing guard or unreachable trigger): `wrong`
+- `rejected` because the finding is factually false or a false positive (for example, an existing guard or unreachable trigger): `not_a_defect`
 - `rejected` because pre-existing: `pre_existing`
 - `rejected` because intentional or accepted: `intentional`
 - `rejected` because out of scope: `out_of_scope`

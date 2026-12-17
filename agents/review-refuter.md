@@ -68,7 +68,7 @@ Unlike lane agents, you are not blind to intent: the review brief is evidence of
 Set `classification` to one of:
 
 - `defect`
-- `wrong`
+- `not_a_defect`
 - `pre_existing`
 - `intentional`
 - `out_of_scope`
@@ -78,7 +78,7 @@ Set `classification` to one of:
 Verdict-to-classification mapping:
 
 - `confirmed` or `downgraded` with a real defect: `defect`
-- `rejected` because factually wrong or a false positive (for example, an existing guard or unreachable trigger): `wrong`
+- `rejected` because the finding is factually false or a false positive (for example, an existing guard or unreachable trigger): `not_a_defect`
 - `rejected` because pre-existing: `pre_existing`
 - `rejected` because intentional or accepted: `intentional`
 - `rejected` because out of scope: `out_of_scope`

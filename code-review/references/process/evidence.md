@@ -25,7 +25,7 @@ Allowed values:
 
 - `severity`: `blocker`, `important`, `nit`
 - `confidence`: `high`, `medium`, `low`
-- `classification`: `defect`, `wrong`, `pre_existing`, `intentional`, `out_of_scope`, `not_a_contract`, `insufficient_evidence`
+- `classification`: `defect`, `not_a_defect`, `pre_existing`, `intentional`, `out_of_scope`, `not_a_contract`, `insufficient_evidence`
 - `status`: `open`, `confirmed`, `downgraded`, `rejected`, `needs_validation`, `wontfix`
 
 ## Rules
