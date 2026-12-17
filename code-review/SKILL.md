@@ -76,6 +76,8 @@ Launch one `review-lane` subagent per selected lane, in parallel. Each prompt co
 
 Wait for every lane. Do not synthesize partial results unless a lane fails; record the failure and continue. Never pass your `assessment.md` or the user's message to a lane.
 
+A subagent report marked failed is not by itself proof that the lane failed or that subagents are unavailable. Inspect the reported error. If it is provider-side or transient (usage/quota limit, rate limit, unavailable service), or the child session still looks usable, do not take over the lane yourself and do not start a duplicate fresh subagent. Instead, continue the same child session by sending a message with its returned `sessionID` via the `subagent` tool, for example: “Continue the existing task from where it stopped. Follow the original instructions and constraints, use completed tool results, and do not repeat completed work.” Record the lane as failed only if the session cannot be continued or the continued attempt also fails.
+
 ## 5. Refute
 
 Read `references/process/refutation.md`.
