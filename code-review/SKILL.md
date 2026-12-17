@@ -88,11 +88,11 @@ Wait for every lane. Do not synthesize partial results unless a lane fails; reco
 
 ## 5. Refute
 
-Refuters follow the process defined by the `review-refuter` agent. Pass them the language-specific refutation notes path (`references/process/refutation.md`).
+Read `references/process/refutation.md` for the shared verdicts and classifications. Refuters follow the process defined by the `review-refuter` agent. Pass them the shared refutation reference path (`references/process/refutation.md`).
 
 Refute up to **five blockers** and up to **five importants**, strongest evidence first. If more than five blockers exist, mark the remainder `needs_validation` and say so.
 
-Launch one `review-refuter` subagent per finding, in parallel. Give it the finding, the relevant file paths, the language-specific refutation notes path (`references/process/refutation.md`), the diff paths (`$OUT/diff.patch` and `$OUT/untracked.patch`), the repository root, `$OUT/review-brief.md`, the base/head scope from `context.json`, and the changed-file list. Still do not give it the lane's reasoning beyond the finding itself, other findings, or `assessment.md`.
+Launch one `review-refuter` subagent per finding, in parallel. Give it the finding, the relevant file paths, the shared refutation reference path (`references/process/refutation.md`), the diff paths (`$OUT/diff.patch` and `$OUT/untracked.patch`), the repository root, `$OUT/review-brief.md`, the base/head scope from `context.json`, and the changed-file list. Still do not give it the lane's reasoning beyond the finding itself, other findings, or `assessment.md`.
 
 The refuter returns `confirmed`, `downgraded`, `rejected`, or `needs_validation` with evidence.
 
