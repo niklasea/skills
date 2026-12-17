@@ -18,38 +18,20 @@ Lanes are blind to intent, but refuters are not: they receive `$OUT/review-brief
 
 **Guardrail:** intent and trade-offs are evidence, not a blanket veto. Concrete correctness, security, or hard-contract violations still get confirmed even if a trade-off is documented in the PR.
 
-## Verdicts
+## Verdicts and classification
 
-| Verdict | Meaning |
-| --- | --- |
-| `confirmed` | The defect survived the evidence, scope, and intent checks. Keep the severity, corrected if the evidence warrants it. |
-| `downgraded` | Real, but the harm is lower than claimed, or it is a best-practice nit. Keep it with the corrected `severity`, which must be lower than the lane's and one of `blocker`, `important`, or `nit`, and the reason. |
-| `rejected` | The finding is wrong, pre-existing and out of scope, intentional/accepted, or a generic-policy finding. Give the reason, citing the brief or diff evidence. |
-| `needs_validation` | The claim may be real, but a decisive fact is missing. Name the fact and who can check it. |
+| Verdict | Classification | Meaning |
+| --- | --- | --- |
+| `confirmed` | `defect` | The defect survived the evidence, scope, and intent checks. Keep the severity, corrected if warranted. |
+| `downgraded` | `defect` or `not_a_contract` | Real but lower harm, or a best-practice nit. Keep the corrected `severity`, which must be lower than the lane's and one of `blocker`, `important`, or `nit`. |
+| `rejected` | `not_a_defect` | The finding is factually false or a false positive (for example, an existing guard, unreachable trigger, or impossible caller). |
+| `rejected` | `pre_existing` | The behavior predates the diff, and the diff does not introduce or worsen the exposure. |
+| `rejected` | `intentional` | The behavior was explicitly chosen, rejected, or accepted in the review brief, and no requirement or contract is violated. |
+| `rejected` | `out_of_scope` | The finding is outside the diff or agreed scope. |
+| `rejected` | `not_a_contract` | Generic policy preference or a preference not tied to a contract. |
+| `needs_validation` | `insufficient_evidence` | A decisive fact is missing; name it and its owner. |
 
-## Classification
-
-The output includes a `classification` field, one of:
-
-- `defect`
-- `not_a_defect`
-- `pre_existing`
-- `intentional`
-- `out_of_scope`
-- `not_a_contract`
-- `insufficient_evidence`
-
-Verdict-to-classification mapping:
-
-- `confirmed` or `downgraded` with a real defect: `defect`
-- `rejected` because the finding is factually false or a false positive (for example, an existing guard or unreachable trigger): `not_a_defect`
-- `rejected` because pre-existing: `pre_existing`
-- `rejected` because intentional or accepted: `intentional`
-- `rejected` because out of scope: `out_of_scope`
-- `rejected` because generic policy or not a contract: `not_a_contract`
-- `needs_validation`: `insufficient_evidence`
-
-For downgraded best-practice findings that become nits, `not_a_contract` is also acceptable.
+For every `rejected` verdict, give the reason and cite the brief or diff evidence.
 
 ## Language notes
 
