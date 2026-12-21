@@ -99,6 +99,8 @@ The PR description should either follow the in-repository template or the follow
 <Actionable manual steps required after merge. This section is optional.>
 ```
 
+Never mention stacking, the base branch, or merge order in the PR body (for example "Stacked on #123"); the PR's base branch already expresses the stack.
+
 A step belongs under `# Pre-merge` or `# Post-merge` only when a person must perform it by hand. Do not list anything a pipeline does after merge, such as deploying, rebuilding an image or publishing a release, or any checks that confirm a change works if that verification comes naturally from using the service. Merging another pull request first only counts if the two are not stacked or if they need to deploy separately (common for migrations). A manual action such as running a one-off migration or rotating a credential does count. If the repository has no pipeline that deploys it, the deploy is manual and does count. Omit a section that has no steps.
 
 Prefer outcomes over wiring. For example, write "Default work now runs on the subscription, with the API as the fallback" rather than "Read CMD_API_KEY from the vault."
