@@ -44,7 +44,7 @@ Keep comments concise: one short sentence is usually enough.
 
 The only exception is when the code is particularly hard to reason about: complex regex, bit manipulation.
 
-Comments should never contain config literals, e.g. never `retries every 3 seconds`, rather something like `retries with a set interval`.
+Comments and committed documentation (such as README files, guides, and runbooks) should never contain config literals, e.g. never `retries every 3 seconds` or a specific pinned version, rather something like `retries with a set interval` or a reference to the configuration that pins the version. Describe behavior or point to the configuration instead of repeating configuration values; duplicating them makes routine updates and configuration changes silently drift out of sync.
 
 ## Creating a PR
 
