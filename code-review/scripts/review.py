@@ -6,6 +6,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -108,6 +109,20 @@ def default_out(repo):
     )
 
 
+def prepare_output_dir(out):
+    out.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        out.mkdir(mode=0o700)
+    except FileExistsError:
+        info = out.lstat()
+        if stat.S_ISLNK(info.st_mode):
+            die(f"review output directory is a symlink: {out}")
+        if not stat.S_ISDIR(info.st_mode):
+            die(f"review output directory is not a directory: {out}")
+        if hasattr(os, "geteuid") and info.st_uid != os.geteuid():
+            die(f"review output directory is not owned by the current user: {out}")
+
+
 def read_lines(path):
     try:
         with open(path, encoding="utf-8", errors="replace") as handle:
@@ -131,7 +146,7 @@ def run_context(repo, spec):
     os.chdir(repo)
     range_arg, worktree_included = resolve_input_range(repo, spec)
     out = default_out(repo)
-    out.mkdir(parents=True, exist_ok=True)
+    prepare_output_dir(out)
 
     for name in (
         "diff.patch",
@@ -254,7 +269,7 @@ def iter_repo_files():
 def run_gate(repo, spec):
     os.chdir(repo)
     out = default_out(repo)
-    out.mkdir(parents=True, exist_ok=True)
+    prepare_output_dir(out)
     log_path = out / "gate.log"
     log = open(log_path, "w", encoding="utf-8", errors="replace")
     counts = {"pass": 0, "fail": 0, "skip": 0}
