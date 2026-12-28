@@ -6,8 +6,10 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -101,7 +103,29 @@ def reviewed_bounds(repo, range_arg, worktree_included):
 
 def default_out(repo):
     short = git_output(["rev-parse", "--short=12", "HEAD"], repo) or "nogit"
-    return Path(os.environ.get("REVIEW_OUT_DIR") or f"/tmp/opencode/review-{short}")
+    return Path(
+        os.environ.get("REVIEW_OUT_DIR")
+        or Path(tempfile.gettempdir()) / f"review-{short}"
+    )
+
+
+def prepare_output_dir(out):
+    out.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        out.mkdir(mode=0o700)
+    except FileExistsError:
+        info = out.lstat()
+        if stat.S_ISLNK(info.st_mode):
+            die(f"review output directory is a symlink: {out}")
+        if not stat.S_ISDIR(info.st_mode):
+            die(f"review output directory is not a directory: {out}")
+        if hasattr(os, "geteuid") and info.st_uid != os.geteuid():
+            die(f"review output directory is not owned by the current user: {out}")
+        if stat.S_IMODE(info.st_mode) & 0o077:
+            try:
+                os.chmod(out, 0o700)
+            except OSError as error:
+                die(f"cannot restrict review output directory permissions: {out}: {error}")
 
 
 def read_lines(path):
@@ -127,7 +151,7 @@ def run_context(repo, spec):
     os.chdir(repo)
     range_arg, worktree_included = resolve_input_range(repo, spec)
     out = default_out(repo)
-    out.mkdir(parents=True, exist_ok=True)
+    prepare_output_dir(out)
 
     for name in (
         "diff.patch",
@@ -250,7 +274,7 @@ def iter_repo_files():
 def run_gate(repo, spec):
     os.chdir(repo)
     out = default_out(repo)
-    out.mkdir(parents=True, exist_ok=True)
+    prepare_output_dir(out)
     log_path = out / "gate.log"
     log = open(log_path, "w", encoding="utf-8", errors="replace")
     counts = {"pass": 0, "fail": 0, "skip": 0}
