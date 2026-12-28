@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -101,7 +102,10 @@ def reviewed_bounds(repo, range_arg, worktree_included):
 
 def default_out(repo):
     short = git_output(["rev-parse", "--short=12", "HEAD"], repo) or "nogit"
-    return Path(os.environ.get("REVIEW_OUT_DIR") or f"/tmp/opencode/review-{short}")
+    return Path(
+        os.environ.get("REVIEW_OUT_DIR")
+        or Path(tempfile.gettempdir()) / f"review-{short}"
+    )
 
 
 def read_lines(path):

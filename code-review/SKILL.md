@@ -27,7 +27,7 @@ python3 "<skill-dir>/scripts/review.py" context [range]
 
 - No range: diff from `merge-base(origin/main, HEAD)` to the working tree, so branch commits, staged changes, and unstaged changes are all included. If `origin/main` is absent, diff against `HEAD`.
 - A single revision (`main`, `HEAD~3`) is the base diffed against the working tree, so it also includes uncommitted changes. `A..B` is a commit-only range. Review one commit with `A^..A`.
-- The script writes `context.json`, `diff.patch`, `untracked.patch`, `changed-files.txt`, and `recent-commits.txt` under `/tmp/opencode/review-<sha>/`.
+- The script writes `context.json`, `diff.patch`, `untracked.patch`, `changed-files.txt`, and `recent-commits.txt` under a temporary review directory and prints its path in `context.json` as `out_dir`. Set `REVIEW_OUT_DIR` to override it.
 - Read `context.json`. Use its `out_dir` as `$OUT`, its `range` for the gate, and its `reviewed_upper` / `head` for the fix rules.
 - If the script exits non-zero, stop and report its error. Do not treat a failed run as an empty diff.
 - If `diff.patch` and `untracked.patch` are both empty, stop and say there is nothing to review.
