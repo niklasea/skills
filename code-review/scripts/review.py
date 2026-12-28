@@ -121,6 +121,11 @@ def prepare_output_dir(out):
             die(f"review output directory is not a directory: {out}")
         if hasattr(os, "geteuid") and info.st_uid != os.geteuid():
             die(f"review output directory is not owned by the current user: {out}")
+        if stat.S_IMODE(info.st_mode) & 0o077:
+            try:
+                os.chmod(out, 0o700)
+            except OSError as error:
+                die(f"cannot restrict review output directory permissions: {out}: {error}")
 
 
 def read_lines(path):
