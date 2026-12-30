@@ -16,6 +16,19 @@ These conventions apply to every coding or coding-adjacent task, including CI/CD
 - Prefer a generic solution if it does not complicate the code needlessly.
 - Always work in a separate git worktree branched of `origin/main` unless told otherwise.
 
+## Design philosophy
+
+- **Prefer simple, direct solutions.** Choose the simplest design that clearly does the job. Complexity and cleverness are costs, not achievements.
+- **Treat special cases and workarounds as a code smell.** Handling many cases is sometimes necessary, but when a design keeps accumulating exceptions and glue, reconsider the design instead of adding another case.
+- **Optimize for comprehension.** Code should be easy to read and verify. A solution that is long, subtle, or requires careful tracing should be replaced with a clearer one.
+- **Keep solutions proportional.** Do not add abstractions, machinery, tooling, or configuration beyond what the task needs; solve the problem in front of you.
+
+Examples:
+
+- Bad: a large custom script that parses another program’s output to reconstruct the desired state. Good: generate the desired state directly from the configuration that defines it.
+- Bad: converting a value into another representation and back again to satisfy a template. Good: keep its natural type and convert it only at the boundary.
+- Bad: changing an existing step’s failure behavior as a side effect. Good: preserve it unless changing it is the explicit task.
+
 ## Migrations
 
 - Do not add application code that exists only to run a one-time migration and will be dead once the migration is complete. Put the manual steps in the pull request's pre-/post-merge section, as the timing requires, or the equivalent section of the repository's template. Tool-managed migration files that the repository keeps and applies automatically are exempt.
