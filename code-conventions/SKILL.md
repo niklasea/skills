@@ -18,9 +18,9 @@ These conventions apply to every coding or coding-adjacent task, including CI/CD
 
 ## Design philosophy
 
-- **Prefer simple, direct solutions.** Choose the simplest design that clearly does the job. Complexity and cleverness are costs, not achievements.
-- **Treat special cases and workarounds as a code smell.** Handling many cases is sometimes necessary, but when a design keeps accumulating exceptions and glue, reconsider the design instead of adding another case.
-- **Optimize for comprehension.** Code should be easy to read and verify. A solution that is long, subtle, or requires careful tracing should be replaced with a clearer one.
+- **Prefer simple, direct solutions.** Choose the simplest design that clearly does the job.
+- **Optimize for comprehension.** Code should be easy to read and verify. A solution that is long, subtle, or requires careful tracing should be replaced with a clearer one where possible.
+- **Treat special cases and workarounds as a code smell.** Handling special cases is sometimes necessary, but when a design keeps accumulating exceptions and glue, reconsider the design instead of adding another case.
 - **Keep solutions proportional.** Do not add abstractions, machinery, tooling, or configuration beyond what the task needs; solve the problem in front of you.
 
 Examples:
