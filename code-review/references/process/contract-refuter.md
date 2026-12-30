@@ -22,7 +22,7 @@ Return only this JSON object, with no prose and no code fences:
 
 ```json
 {
-  "id": "CR-001",
+  "id": "S0",
   "verdict": "confirmed",
   "severity": "blocker",
   "classification": "defect",
@@ -32,6 +32,8 @@ Return only this JSON object, with no prose and no code fences:
   "next_check": "What a human should check if unresolved."
 }
 ```
+
+Return the received finding's `id` verbatim; do not renumber or rewrite it.
 
 ## Verdicts and classification
 

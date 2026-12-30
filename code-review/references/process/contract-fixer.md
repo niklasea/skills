@@ -16,7 +16,7 @@ Each entry in `findings.json` has this shape:
 
 ```json
 {
-  "id": "CR-001",
+  "id": "S1",
   "severity": "important",
   "classification": "defect",
   "location": "path:line",
@@ -42,10 +42,10 @@ Return:
 
 | ID | Status | Change |
 |---|---|---|
-| CR-001 | fixed | path:line — one sentence |
+| S1 | fixed | path:line — one sentence |
 
 ## Blocked
-- CR-004 — the missing decision or fact.
+- C2 — the missing decision or fact.
 
 ## Changed paths
 - path
