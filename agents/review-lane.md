@@ -69,10 +69,10 @@ A finding without checkable evidence is not a blocker.
 - Use `webfetch` and `websearch` only to verify external documentation or contracts; cite the URL. Do not send repository contents, diffs, credentials, or secrets to external services.
 - Discard style, formatting, and anything already caught by CI.
 - Report one finding per root cause, not once per file or occurrence.
-- Use `CR-000` as the placeholder ID. The orchestrator assigns final IDs after merging; lane IDs are not global.
+- Use the category-prefixed placeholder ID `<prefix>0` (for example `S0` or `C0`) defined in the lane contract's Finding IDs section. Placeholder IDs are not global; the orchestrator assigns final numbered IDs at synthesis.
 - Do not propose a fix you cannot make syntactically valid. If the fix depends on unknown context, say what must be decided.
 - If the lane is clean, return empty `findings`.
 
 ## Reference
 
-Read the lane contract at the path provided by the orchestrator (`references/process/contract-lane.md`) for inputs and output schema. Read the severity reference at the path provided by the orchestrator (`references/process/severity.md`) for severity definitions, and the language reference path for the named lane section.
+Read the lane contract at the path provided by the orchestrator (`references/process/contract-lane.md`) for inputs, output schema, and Finding IDs. Read the severity reference at the path provided by the orchestrator (`references/process/severity.md`) for severity definitions, and the language reference path for the named lane section.
